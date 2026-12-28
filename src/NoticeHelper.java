@@ -31,7 +31,7 @@ Matcher matcher = pattern.matcher(text);
 if (matcher.find()) {
 return matcher.group();
 }
-Pattern monthPattern = Pattern.compile("\\d{1,2}\\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+\\d{4}", Pattern.CASE_INSENSITIVE);
+Pattern monthPattern = Pattern.compile("\\d{1,2}(st|nd|rd|th)?\\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+\\d{4}", Pattern.CASE_INSENSITIVE);
 Matcher monthMatcher = monthPattern.matcher(text);
 if (monthMatcher.find()) {
 return monthMatcher.group();
