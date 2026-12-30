@@ -36,6 +36,11 @@ Matcher monthMatcher = monthPattern.matcher(text);
 if (monthMatcher.find()) {
 return monthMatcher.group();
 }
+Pattern monthFirstPattern = Pattern.compile("(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+\\d{1,2}(st|nd|rd|th)?,?\\s+\\d{4}", Pattern.CASE_INSENSITIVE);
+Matcher monthFirstMatcher = monthFirstPattern.matcher(text);
+if (monthFirstMatcher.find()) {
+return monthFirstMatcher.group();
+}
 return "";
 }
 static String findFee(String text) {
