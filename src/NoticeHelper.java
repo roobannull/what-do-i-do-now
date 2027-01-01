@@ -44,12 +44,12 @@ return monthFirstMatcher.group();
 return "";
 }
 static String findFee(String text) {
-Pattern pattern = Pattern.compile("(Rs\\.?|INR|₹)\\s*[0-9,]+", Pattern.CASE_INSENSITIVE);
+Pattern pattern = Pattern.compile("(Rs\\.?|INR|₹)\\s*[0-9,]+(\\.[0-9]{1,2})?", Pattern.CASE_INSENSITIVE);
 Matcher matcher = pattern.matcher(text);
 if (matcher.find()) {
 return matcher.group();
 }
-Pattern feePattern = Pattern.compile("([0-9,]+)\\s*(rupees|rs)", Pattern.CASE_INSENSITIVE);
+Pattern feePattern = Pattern.compile("([0-9,]+(\\.[0-9]{1,2})?)\\s*(rupees|rs)", Pattern.CASE_INSENSITIVE);
 Matcher feeMatcher = feePattern.matcher(text);
 if (feeMatcher.find()) {
 return "Rs. " + feeMatcher.group(1);
